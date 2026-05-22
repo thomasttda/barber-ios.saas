@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Barbearia SaaS - Sistema de Agendamento
 
-## Getting Started
+Sistema completo de agendamento para barbearias com notificações WhatsApp, push notifications e dashboard financeiro.
 
-First, run the development server:
+## 🚀 Funcionalidades
 
+- ✅ Sistema de agendamento online
+- ✅ Autenticação com NextAuth.js (roles: admin, barbeiro, cliente)
+- ✅ Perfil do cliente com histórico de agendamentos
+- ✅ Perfil do barbeiro com agenda e estatísticas
+- ✅ Dashboard administrativo com métricas financeiras
+- ✅ Notificações via WhatsApp Business API
+- ✅ Push Notifications no navegador
+- ✅ Gestão de serviços e preços
+- ✅ Controle de horários disponíveis
+- ✅ Sistema de pagamentos
+
+## 🛠️ Tecnologias
+
+- **Frontend**: Next.js 15, React, TypeScript, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Banco de dados**: MongoDB com Mongoose
+- **Autenticação**: NextAuth.js
+- **Notificações**: WhatsApp Business API, Web Push API
+
+## 📋 Pré-requisitos
+
+- Node.js 18+ 
+- MongoDB (local ou Atlas)
+- Conta WhatsApp Business API (opcional)
+
+## 🔧 Instalação
+
+1. Instale as dependências:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure as variáveis de ambiente no arquivo .env.local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Inicie o MongoDB localmente ou use MongoDB Atlas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Inicie o servidor de desenvolvimento:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Acesse http://localhost:3000
 
-To learn more about Next.js, take a look at the following resources:
+## 📱 Configuração
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### MongoDB
+Configure a URL de conexão no .env.local:
+```
+MONGODB_URI=mongodb://localhost:27017/barbearia-saas
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### NextAuth
+Gere uma chave secreta:
+```bash
+openssl rand -base64 32
+```
 
-## Deploy on Vercel
+### WhatsApp (opcional)
+Configure as credenciais da WhatsApp Business API no .env.local
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Push Notifications (opcional)
+Gere chaves VAPID:
+```bash
+npx web-push generate-vapid-keys
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📊 Estrutura do Projeto
+
+```
+barbearia-saas/
+├── app/
+│   ├── api/              # API Routes
+│   ├── admin/            # Páginas admin
+│   ├── barbeiro/         # Páginas barbeiro
+│   ├── cliente/          # Páginas cliente
+│   └── auth/             # Autenticação
+├── lib/
+│   ├── auth/             # Config NextAuth
+│   ├── db/               # Models Mongoose
+│   └── utils/            # Utilitários
+└── components/           # Componentes React
+```
+
+## 🔐 Roles
+
+- **Admin**: Acesso total, dashboard financeiro
+- **Barbeiro**: Gerenciar agenda e atendimentos
+- **Cliente**: Criar e gerenciar agendamentos
+
+## 📄 Licença
+
+MIT
